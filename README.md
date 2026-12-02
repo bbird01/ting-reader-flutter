@@ -2,16 +2,9 @@
 
 Ting Reader Flutter 是听悦的跨平台客户端，用于连接 Ting Reader 服务端，提供书架、书单、下载、本地离线播放和沉浸式播放体验。
 
-## 平台能力
+## 源作者项目
 
-| 平台 | 播放 | 后台/系统媒体控制 | 本地下载 | 说明 |
-| --- | --- | --- | --- | --- |
-| Android | 支持 | 支持通知栏和锁屏媒体控制 | 支持 | 已配置通知权限、前台播放服务和 HTTP 局域网访问。 |
-| iOS | 支持 | 支持系统 Now Playing/锁屏控制 | 支持 | 需要正常签名，并启用 Background Modes: Audio。 |
-| macOS | 支持 | 支持系统媒体集成 | 支持 | 已启用 audio background 和网络客户端 entitlement。 |
-| Windows | 支持 | 支持 SMTC 系统媒体会话 | 支持 | 播放由 `just_audio_windows` 提供；SMTC 经 `smtc_windows`（Rust）桥接；另支持最小化到托盘。 |
-| Linux | 支持 | 当前未接入 MPRIS | 支持 | 播放由 `just_audio_media_kit` + `media_kit_libs_linux` 提供。 |
-| Web | 支持 | 受浏览器后台策略限制 | 浏览器能力受限 | 适合预览和桌面浏览器使用。 |
+https://github.com/dqsq2e2/ting-reader-flutter  感谢大佬开源
 
 ## Windows 系统集成
 
@@ -32,60 +25,6 @@ Windows 端提供原生托盘图标（Win32 `Shell_NotifyIcon`），关闭或最
 - 双击托盘图标还原主窗口；右键菜单提供「显示主界面」和「退出软件」，退出走正常进度上报流程。
 - 资源管理器重启后托盘图标自动恢复；托盘图标添加失败时不会隐藏窗口，避免界面丢失。
 
-## 本地开发
-
-```powershell
-flutter pub get
-flutter analyze
-flutter test
-flutter run -d windows
-```
-
-Android 调试：
-
-```powershell
-flutter run -d android
-flutter build apk --release
-```
-
-Windows 构建除 Flutter 外还需要：
-
-- Visual Studio 2022「使用 C++ 的桌面开发」工作区（含 MSVC 与 Windows SDK）。
-- Rust 工具链：`rustup` 默认 stable，目标 `x86_64-pc-windows-msvc`（SMTC 桥接的原生库由 cargokit 在构建时编译）。
-
-```powershell
-flutter build windows --release
-```
-
-Linux 构建需要系统依赖：
-
-```bash
-sudo apt-get update
-sudo apt-get install -y ninja-build libgtk-3-dev
-flutter build linux --release
-```
-
-## 发布产物
-
-GitHub Actions 会在推送 `v*` tag 或手动触发时构建以下产物：
-
-- `ting-reader-flutter-android.apk`
-- `ting-reader-flutter-android.aab`
-- `TingReader-windows-x64.zip`
-- `TingReader-linux-x64.tar.gz`
-- `TingReader-macos.zip`
-- `TingReader-ios-nosign.zip`
-
-Windows job 会额外安装 Rust stable 工具链（`x86_64-pc-windows-msvc`）以编译 SMTC 原生库。
-
-官网客户端下载接口会读取 `dqsq2e2/ting-reader-flutter` 的最新 Release，并使用这些固定文件名生成下载链接。
-
-## 平台注意事项
-
-- Android 13+ 首次启动会主动请求通知权限，避免通知栏播放器不可用。
-- Windows 已接入 SMTC 与托盘；系统侧仅支持播放/暂停/切章，不支持 seek、停止与快进快退。Linux 仍未接入 MPRIS，只保证应用内播放。
-- Linux 播放走 media_kit native libs；如果发行版改为系统 libmpv，需要同步调整打包依赖。
-- iOS/macOS 的系统媒体能力需要真实设备和签名环境验证。
 
 ## 开源协议
 
